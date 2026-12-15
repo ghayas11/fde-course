@@ -1,0 +1,135 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const assetBase = baseUrl === "/" ? "" : baseUrl.replace(/\/$/, "");
+const siteUrl =
+  baseUrl === "/"
+    ? (Astro.site?.toString() ?? "https://ghayas11.github.io/")
+    : "https://ghayas11.github.io/fde-course/";
+const fontUrl = `${assetBase}/fonts/montserrat-latin-wght-normal.woff2`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ghayas Ali",
+  alternateName: "Ghayas Ali",
+  url: siteUrl,
+  image: `${siteUrl}og.image.png`,
+  sameAs: ["https://github.com/ghayas11"],
+  jobTitle: "Software Engineering Student",
+  description:
+    "Building smart, data-driven systems, from sensor-based safety tools to energy management.",
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title} | Portfolio</title>
+    <meta
+      name="description"
+      content="Ghayas Ali - Software Engineering Student building smart, data-driven systems, from sensor-based safety tools to energy management."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href={`${assetBase}/favicon.png`} />
+    <link rel="canonical" href={siteUrl} />
+
+    <meta
+      property="og:title"
+      content="Ghayas Ali | Software Engineering Student"
+    />
+    <meta
+      property="og:description"
+      content="Portfolio of Ghayas Ali, Software Engineering Student building smart, data-driven systems."
+    />
+    <meta
+      property="og:image"
+      content={`${siteUrl}og.image.png`}
+    />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:site_name"
+      content="Ghayas Ali Portfolio"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structuredData)}
+    />
+  </head>
+  <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+    <slot />
+  </body>
+</html>
+
+<style is:global define:vars={{ fontUrl }}>
+  @font-face {
+    font-family: "Montserrat Variable";
+    src: url(var(--fontUrl))
+      format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --background: #101010;
+    --sec: #a476ff;
+    --white: #dfdfdf;
+    --white-icon: #f3f3f398;
+    --white-icon-tr: #f3f3f310;
+    --component-bg: #141414;
+    --container: #101010;
+    --line: #ffffff10;
+    --pink: #a476ff;
+  }
+
+  * {
+    font-family:
+      "Montserrat Variable",
+      -apple-system,
+      system-ui,
+      sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  *::selection {
+    background-color: var(--sec);
+    color: var(--background);
+  }
+
+  /* Scrollbar styles */
+
+  ::-webkit-scrollbar {
+    width: 15px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--container);
+    border-radius: 30px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--background);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--pink);
+  }
+
+  /* Scrollbar styles for Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) var(--container);
+  }
+</style>
