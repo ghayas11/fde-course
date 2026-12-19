@@ -1,0 +1,4 @@
+[
+  {"id": 1001, "customer": "Alice Khan", "items": ["keyboard", "mouse"], "total": 89.98},
+  {"id": 1002, "customer": "Bilal Ahmed", "items": ["monitor"], "total": 249.50}
+]
